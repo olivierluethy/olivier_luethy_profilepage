@@ -53,10 +53,9 @@ export function Hero() {
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3 sm:mt-10">
-              <ActionLink href="/resume" variant="primary">
-                Résumé
+              <ActionLink href="/contact" variant="primary">
+                Contact
               </ActionLink>
-              <ActionLink href="/contact">Contact</ActionLink>
               <ActionLink href={linkedin.href} external>
                 LinkedIn
               </ActionLink>
