@@ -1,0 +1,51 @@
+---
+title: "CrossWin"
+slug: "crosswin"
+summary: "Run and test existing Windows WPF and WinForms apps on macOS and Linux without migrating them — with an MCP server so AI agents can drive and verify real desktop and mobile apps."
+role: "Solo — tooling, build pipeline, MCP server"
+status: "active"
+startDate: "2026-11"
+endDate: ""
+techStack: ["C#", ".NET", "Docker"]
+interfaces: ["Wine", "Model Context Protocol (MCP)", "Android emulator"]
+aiModels: []
+liveUrl: ""
+githubUrl: "https://github.com/olivierluethy/crosswin"
+linkedinPostUrl: ""
+coverImage: ""
+featured: true
+tags: ["Developer tools", "AI", "Desktop"]
+---
+
+Many teams still maintain C# desktop apps but develop on Macs. **CrossWin** lets
+you clone an existing WPF or WinForms repository and run the *real* app on macOS
+or Linux — no UI-framework migration.
+
+## How it works
+
+CrossWin copies the repository to an isolated workspace (your files are never
+touched), builds a self-contained `win-x64` publish with the .NET SDK and runs the
+real `.exe` under Wine. Old .NET Framework 4.x projects are translated into
+equivalent SDK-style project files on the fly and run on Wine Mono.
+
+- `inspect` reads a repository and gives an honest "can it run" verdict before
+  building — flagging WebView2, COM or Direct3D interop.
+- `ui` returns the app's controls as a tree (role, text, value, position), read
+  from WPF/WinForms accessibility rather than screenshots.
+- `input` sends real mouse and keyboard events — `click Save`, `expect Saved` —
+  so a change can be verified end to end.
+- `events` maps build errors and crashes back to file and line.
+
+## Built for AI agents
+
+The same sessions are exposed as an **MCP server** (`crosswin mcp`), so an agent
+such as Claude Code can build a desktop app, look at its UI tree, click through
+it and check the result — the loop a developer would do by hand. A mobile mode
+previews Flutter apps in device frames and drives a real Android emulator with
+seeded test data.
+
+## Status
+
+Early but working: modern .NET WinForms and WPF apps build and run interactively
+on Apple Silicon; Linux is verified in a container. The README documents exactly
+what has and has not been verified.
