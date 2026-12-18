@@ -52,7 +52,7 @@ export const hackathons: readonly Hackathon[] = [
     won: false,
     description:
       "A decision engine that turns a company's scattered documents into correlated, actionable insights — with a human-in-the-loop that steers the AI in real time, and a backend built to slash the token cost of every query.",
-    image: "/images/hackathons/mobility-jam.png",
+    image: "/images/swisshacks-2025/closing-ceremony.jpg",
     teamSize: 4, // [[confirm team size]]
     url: "",
     projectSlug: "knowledge-synthesizer",
