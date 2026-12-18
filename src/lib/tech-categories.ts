@@ -29,6 +29,7 @@ const TECH_TO_CATEGORY: Record<string, TechCategory> = {
   Flutter: "Frameworks & Libraries",
   FastAPI: "Frameworks & Libraries",
   Django: "Frameworks & Libraries",
+  Nuxt: "Frameworks & Libraries",
   Quarkus: "Frameworks & Libraries",
   ".NET": "Frameworks & Libraries",
   "ASP.NET Core 8": "Frameworks & Libraries",
@@ -58,6 +59,8 @@ const TECH_TO_CATEGORY: Record<string, TechCategory> = {
   // Tools & Platforms
   "Node.js": "Tools & Platforms",
   Docker: "Tools & Platforms",
+  Terraform: "Tools & Platforms",
+  "Google Cloud": "Tools & Platforms",
   Vercel: "Tools & Platforms",
   Vite: "Tools & Platforms",
   Git: "Tools & Platforms",

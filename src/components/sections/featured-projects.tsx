@@ -5,8 +5,8 @@ import { Section } from "@/components/ui/section";
 import { getFeaturedProjects } from "@/lib/content/projects";
 
 /**
- * The centrepiece. Featured projects get the largest cards on the page,
- * because shipped work is the whole argument this site is making.
+ * Hand-picked side projects — the four strongest from the GitHub archive.
+ * Everything else lives on /projects.
  */
 export function FeaturedProjects() {
   const projects = getFeaturedProjects();
@@ -15,9 +15,9 @@ export function FeaturedProjects() {
 
   return (
     <Section
-      id="work"
-      callsign="Feat"
-      title="Things I built that people actually use"
+      id="projects"
+      callsign="Side"
+      title="Side projects I ship on my own time"
       lede="Each one shipped, with the write-up on what broke, what it cost and what I would do differently."
     >
       <div className="grid gap-6 lg:grid-cols-2">
@@ -30,7 +30,7 @@ export function FeaturedProjects() {
 
       <Reveal delay={0.2}>
         <div className="mt-8 sm:mt-10">
-          <ActionLink href="/#projects" className="w-full sm:w-auto">
+          <ActionLink href="/projects" className="w-full sm:w-auto">
             See every project
           </ActionLink>
         </div>

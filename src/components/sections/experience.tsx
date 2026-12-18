@@ -16,7 +16,7 @@ export function Experience() {
       id="path"
       callsign="Path"
       title="How I actually learned this"
-      lede="No computer science degree. A Swiss apprenticeship, four years of shipping software inside a real team, and a lot of evenings."
+      lede="No computer science degree. A Swiss apprenticeship, then shipping software in real teams — now full stack with AI at Coop Rechtsschutz."
     >
       <ol className="relative border-l border-line pl-6 sm:pl-10">
         {timeline.map((entry, index) => (

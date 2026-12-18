@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
+import { LightboxGroup, LightboxTrigger } from "@/components/ui/lightbox";
 import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
 import { hackathons } from "@/lib/data/hackathons";
@@ -28,18 +29,29 @@ export function Hackathons() {
       className="bg-panel/40"
     >
       <ul className="grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {hackathons.map((event, index) => (
+        {hackathons.map((event, index) => {
+          const images = [...new Set([event.image, ...(event.photos ?? [])])].map(
+            (src) => ({ src, alt: `${event.event} — event photo` }),
+          );
+          return (
           <li key={event.id}>
             <Reveal delay={index * 0.08} className="h-full">
               <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-panel transition-colors duration-300 hover:border-signal/50">
+                <LightboxGroup images={images}>
                 <div className="relative aspect-[14/9] overflow-hidden border-b border-line">
-                  <Image
-                    src={event.image}
-                    alt={`${event.event} — ${event.project}`}
-                    fill
-                    sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                  />
+                  <LightboxTrigger
+                    index={0}
+                    label={`${event.event} — ${event.project}`}
+                    className="absolute inset-0 block"
+                  >
+                    <Image
+                      src={event.image}
+                      alt={`${event.event} — ${event.project}`}
+                      fill
+                      sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                    />
+                  </LightboxTrigger>
                   {event.won ? (
                     <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-signal bg-signal px-2.5 py-1 font-mono text-hud uppercase text-[#0B0F14]">
                       <TrophyGlyph />
@@ -55,17 +67,24 @@ export function Hackathons() {
                         key={photo}
                         className="relative aspect-[4/3] w-1/2 overflow-hidden rounded-md border border-line"
                       >
-                        <Image
-                          src={photo}
-                          alt={`${event.event} — event photo`}
-                          fill
-                          sizes="(min-width: 1024px) 190px, 40vw"
-                          className="object-cover"
-                        />
+                        <LightboxTrigger
+                          index={images.findIndex((image) => image.src === photo)}
+                          label={`${event.event} — event photo`}
+                          className="absolute inset-0 block"
+                        >
+                          <Image
+                            src={photo}
+                            alt={`${event.event} — event photo`}
+                            fill
+                            sizes="(min-width: 1024px) 190px, 40vw"
+                            className="object-cover"
+                          />
+                        </LightboxTrigger>
                       </li>
                     ))}
                   </ul>
                 ) : null}
+                </LightboxGroup>
 
                 <div className="flex flex-1 flex-col p-5">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-hud uppercase text-faint">
@@ -100,7 +119,8 @@ export function Hackathons() {
               </article>
             </Reveal>
           </li>
-        ))}
+          );
+        })}
       </ul>
     </Section>
   );

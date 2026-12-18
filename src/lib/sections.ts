@@ -19,15 +19,13 @@ export interface HomeSection {
 
 export const homeSections: readonly HomeSection[] = [
   { id: "top", short: "Home", label: "Home" },
-  { id: "work", short: "Work", label: "Featured work" },
-  { id: "stack", short: "Stack", label: "Tech stack" },
-  { id: "projects", short: "Projects", label: "All projects" },
+  { id: "work", short: "Work", label: "Work at Coop Rechtsschutz" },
   { id: "path", short: "Experience", label: "Experience" },
   { id: "hackathons", short: "Hackathons", label: "Hackathons" },
-  { id: "maker", short: "Maker", label: "Maker & hardware" },
-  { id: "photography", short: "Photos", label: "Photography" },
-  { id: "sports", short: "Sports", label: "Sports" },
-  { id: "community", short: "Community", label: "Community" },
+  { id: "projects", short: "Projects", label: "Side projects" },
+  { id: "maker", short: "Maker", label: "Maker & FPV drones" },
+  { id: "stack", short: "Stack", label: "Tech stack" },
+  { id: "beyond", short: "Beyond", label: "Beyond work" },
   { id: "writing", short: "Writing", label: "Writing" },
   { id: "contact", short: "Contact", label: "Contact" },
 ] as const;

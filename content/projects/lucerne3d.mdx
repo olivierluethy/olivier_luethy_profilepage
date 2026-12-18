@@ -1,0 +1,56 @@
+---
+title: "Luzern 3D"
+slug: "lucerne3d"
+summary: "The Lucerne region as a live 3D model in the browser, built entirely from Swiss open data — terrain from Pilatus to Rigi, every building with its real roof, and public transport running to the timetable and in real time."
+role: "Solo — data pipeline, 3D engine, live worker, self-hosted deployment"
+status: "active"
+startDate: "2026-10"
+endDate: ""
+techStack: ["TypeScript", "Three.js", "Node.js", "Vite", "Playwright", "nginx"]
+interfaces: ["swisstopo (swissALTI3D, swissBUILDINGS3D, SWISSIMAGE)", "OpenStreetMap", "opentransportdata.swiss (GTFS, GTFS-RT)", "BFS GWR", "Open-Meteo"]
+aiModels: []
+liveUrl: "https://lucerne3d.ch"
+githubUrl: ""
+linkedinPostUrl: ""
+coverImage: "/images/projects/lucerne3d-cover.jpg"
+featured: true
+tags: ["Web", "3D", "Open data", "Real-time"]
+---
+
+**Luzern 3D** puts the whole Lucerne region into the browser: relief from Pilatus
+to Rigi, the lake, every building, forest, road and railway, plus buses, trains,
+boats and cable cars moving to the real timetable — with live delays, weather and
+a day-night cycle. Everything is built from open Swiss data.
+
+## Architecture
+
+- **Pre-processed, served static.** A Node pipeline turns hundreds of megabytes of
+  raw data into compact binary files: a 30 m terrain grid from swisstopo
+  swissALTI3D, 5 m grids along the city waterfront and 10 m grids on the peaks,
+  land cover and water from OpenStreetMap, and LOD2 buildings with real roofs
+  from swissBUILDINGS3D.
+- **A live worker on the server** fetches GTFS-RT delays, weather and air quality
+  and writes them next to the static data. The browser only ever talks to its own
+  origin — strict CSP, no API keys in the client.
+- **Self-hosted** behind nginx, with systemd services for the live worker and a
+  daily timetable rebuild.
+
+## Hard problems
+
+- **Transit without shapes.** Swiss GTFS has no route geometry, so the pipeline
+  routes every leg between two stops with A* over the OSM road and rail network —
+  with separate networks for rack railways, funiculars and aerial cableways.
+- **Millions of vertices on a phone.** 3D buildings are split per map sheet into
+  chunks of at most 65,535 vertices (Int16 positions, 16-bit indices), streamed by
+  distance and decoded in a Web Worker.
+- **A waterfront that is actually flat.** In a 30 m grid the lakeside quays sit
+  under water; a 5 m detail grid lets the lake drop exactly at the shoreline and
+  blends back into the coarse relief over 150 m.
+- **Time travel.** Building ages from the federal building register (GWR) and
+  historical swisstopo maps from 1864 onwards let you see what stood where.
+
+## Quality
+
+Unit tests for routing and translations, Playwright end-to-end tests for traffic,
+trains, boats and the UI, and a scripted screenshot tour for visual regressions.
+The interface is available in German, French, Italian and English.

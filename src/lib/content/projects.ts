@@ -105,9 +105,18 @@ export const getAllProjects = cache((): Project[] => {
   return projects.sort((a, b) => b.startedAt - a.startedAt);
 });
 
-export const getFeaturedProjects = cache((): Project[] =>
-  getAllProjects().filter((project) => project.frontmatter.featured),
-);
+/** Homepage order for featured projects; unlisted featured ones follow. */
+const FEATURED_ORDER = ["lucerne3d", "tunevote", "decisionguru", "crosswin"];
+
+export const getFeaturedProjects = cache((): Project[] => {
+  const rank = (slug: string) => {
+    const index = FEATURED_ORDER.indexOf(slug);
+    return index === -1 ? FEATURED_ORDER.length : index;
+  };
+  return getAllProjects()
+    .filter((project) => project.frontmatter.featured)
+    .sort((a, b) => rank(a.frontmatter.slug) - rank(b.frontmatter.slug));
+});
 
 export const getProjectSlugs = cache((): string[] =>
   getAllProjects().map((project) => project.frontmatter.slug),
