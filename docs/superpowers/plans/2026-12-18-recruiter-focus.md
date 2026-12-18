@@ -439,7 +439,7 @@ Change Delta Logic `period` to `"Aug. 2024 — July 2026"`; its `id` stays.
   - `jobTitle: "Full Stack Engineer · Coop Rechtsschutz AG"`
   - `tagline: "Full Stack Engineer at Coop Rechtsschutz AG — I build the web and Office apps of CORA, an award-winning AI legal assistant, and ship legal-tech products on Google Cloud."`
   - `description: "Full Stack Engineer at Coop Rechtsschutz AG, building AI and legal-tech products end to end: the web app and Word/Outlook add-in of the award-winning AI legal assistant CORA, plus LegalDoq and Textli on Google Cloud. Overall winner of SwissHacks 2024 and developer of Chrome extensions used by thousands. Based in Lucerne, Switzerland."`
-  - `heroStats`: `[{ value: "4", label: "Products at Coop Rechtsschutz" }, { value: "1st", label: "SwissHacks 2024" }, { value: "3,000+", label: "Weekly extension users" }]`
+  - `heroStats`: `[{ value: "4", label: "Products at Coop Rechtsschutz" }, { value: "1st", label: "SwissHacks 2024" }, { value: "7k+", label: "Peak extension users" }]`
   - `navLinks`: insert `{ label: "Projects", href: "/projects" }` after Work.
 - [ ] **Step 4:** `npx tsc --noEmit && npm run lint`; commit `feat: add Coop Rechtsschutz to experience and hero`.
 
@@ -492,13 +492,21 @@ export default function ProjectsPage() {
 - [ ] **Step 5:** Fix `/#projects` link in `[slug]/page.tsx`; add `{ url: absoluteUrl("/projects"), lastModified: now, changeFrequency: "monthly", priority: 0.8 }` to sitemap.
 - [ ] **Step 6:** `npx tsc --noEmit && npm run lint`; commit `feat: core stack section and /projects archive page`.
 
-### Task 6: Selected side projects
+### Task 6: Selected side projects (from the GitHub audit, 2026-12-18)
 
-**Files:** Modify `content/projects/document-intelligence.mdx`, `content/projects/sentinel.mdx` (`featured: false`), `src/components/sections/featured-projects.tsx`
+User decision: featured = **lucerne3d, TuneVote, DecisionGuru, crosswin**. Remove DeepL Ultimate from the site.
 
-- [ ] **Step 1:** Set `featured: false` in both MDX files (they already appear under Hackathons).
-- [ ] **Step 2:** `FeaturedProjects`: `id="projects"`, callsign `"Side"`, title `"Side projects I ship on my own time"`, lede unchanged; ActionLink `href="/projects"` text `"See every project"`.
-- [ ] **Step 3:** lint/tsc; commit `feat: trim featured side projects`.
+**Files:**
+- Create: `content/projects/lucerne3d.mdx`, `content/projects/crosswin.mdx`, `public/images/projects/lucerne3d-cover.png` (headless-Chrome screenshot of https://lucerne3d.ch at 1600×900, inspect before use)
+- Modify: `featured: true` in `tunevote.mdx`, `decisionguru.mdx`; `featured: false` in `blackbox-lab.mdx`, `flickclean.mdx`, `document-intelligence.mdx`, `sentinel.mdx`
+- Delete: `content/projects/deepl-ultimate.mdx` (+ its cover image if unused elsewhere)
+- Modify: `src/components/sections/featured-projects.tsx`
+
+- [ ] **Step 1:** Write `lucerne3d.mdx` (status active, startDate 2026-10, liveUrl https://lucerne3d.ch, githubUrl "" (private repo), tags Web/3D/Open data/Real-time; stack TypeScript, Three.js, Node.js, Vite, Playwright, nginx). Body: open-data pipeline (swissALTI3D, swissBUILDINGS3D LOD2, SWISSIMAGE, OSM, GWR, Swiss GTFS), pre-processed static data + live worker (GTFS-RT, weather, air quality), strict CSP / no client API keys, A* routing of transit legs over OSM because GTFS lacks shapes, LOD2 buildings streamed by proximity and decoded in a worker, unit + Playwright E2E tests, self-hosted (nginx + systemd timer for daily timetable rebuild).
+- [ ] **Step 2:** Write `crosswin.mdx` (status active, startDate 2026-11, githubUrl https://github.com/olivierluethy/crosswin, tags Developer tools/AI/Desktop; stack C#, .NET, Wine, Docker, MCP). Body: run existing WPF/WinForms apps on macOS/Linux under Wine without migration; `inspect` verdict; UI tree via accessibility; real input; MCP server so AI agents can drive and verify apps; Flutter/Android mobile preview. Be honest: early-stage, verified with small sample apps.
+- [ ] **Step 3:** Set featured flags; delete DeepL Ultimate.
+- [ ] **Step 4:** `FeaturedProjects`: `id="projects"`, callsign `"Side"`, title `"Side projects I ship on my own time"`; ActionLink `href="/projects"` `"See every project"`.
+- [ ] **Step 5:** lint/tsc; commit `feat: feature lucerne3d, TuneVote, DecisionGuru, crosswin`.
 
 ### Task 7: Beyond work section + Maker lightbox
 
