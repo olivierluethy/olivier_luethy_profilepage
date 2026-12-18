@@ -24,8 +24,6 @@ export type SocialLink = NavLink & {
  */
 export const GITHUB_URL = "https://github.com/olivierluethy";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/olivier-luethy";
-/** The CV/resume file in /public. Reference this from other portals too. */
-export const RESUME_URL = "/olivier_luethy_cv.pdf";
 
 export const site = {
   name: "Olivier Lüthy",
@@ -45,10 +43,8 @@ export const site = {
   /**
    * Asset paths resolve to real files so nothing renders broken.
    * Overwrite the files in /public rather than changing these paths:
-   *   /public/olivier_luethy_cv.pdf — your CV (see RESUME_URL)
    *   /public/images/profile.jpg    — your photo
    */
-  resumeUrl: RESUME_URL,
   profileImage: "/images/profile.jpg",
   /** Falls back to the site name if you would rather not show a location. */
   location: "Lucerne, Switzerland",
@@ -74,7 +70,6 @@ export const heroStats: readonly { value: string; label: string }[] = [
 export const navLinks: readonly NavLink[] = [
   { label: "Work", href: "/#work" },
   { label: "Projects", href: "/projects" },
-  { label: "Résumé", href: "/resume" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ] as const;
