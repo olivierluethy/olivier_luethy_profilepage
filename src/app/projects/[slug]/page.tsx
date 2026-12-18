@@ -64,7 +64,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
       <div className="mx-auto max-w-6xl px-5 pt-12 sm:px-8">
         <Link
-          href="/#projects"
+          href="/projects"
           className="inline-flex items-center gap-2 font-mono text-hud uppercase text-muted transition-colors hover:text-signal-ink"
         >
           <span aria-hidden="true">←</span> All projects

@@ -20,7 +20,7 @@ export function AllProjects() {
     <Section
       id="projects"
       callsign="All"
-      title="Everything else"
+      title="Every project"
       lede="Including the ones that are finished, archived or did not work out. Those tend to be the more interesting write-ups."
       className="bg-panel/40"
     >
