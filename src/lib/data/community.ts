@@ -31,12 +31,12 @@ export const community: readonly CommunityEntry[] = [
       "Built and ran Kassenwart, the tool that replaced the committee's shared spreadsheet, then handed the data over cleanly when the club merged.",
   },
   {
-    id: "corp-ch",
-    organisation: "Corp.ch",
-    role: "Founder & maintainer",
+    id: "carbs-ch",
+    organisation: "Carbs.ch",
+    role: "Maintainer",
     // [[Add the period, e.g. 2023 — Present.]]
     period: "[[Period — to add]]",
     description:
-      "A project I built and run on a voluntary basis, for charitable purposes.",
+      "I help maintain a colleague's project, supporting it on a voluntary basis for charitable purposes.",
   },
 ] as const;
