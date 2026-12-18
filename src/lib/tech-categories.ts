@@ -28,6 +28,7 @@ const TECH_TO_CATEGORY: Record<string, TechCategory> = {
   Angular: "Frameworks & Libraries",
   Flutter: "Frameworks & Libraries",
   FastAPI: "Frameworks & Libraries",
+  Django: "Frameworks & Libraries",
   Quarkus: "Frameworks & Libraries",
   ".NET": "Frameworks & Libraries",
   "ASP.NET Core 8": "Frameworks & Libraries",

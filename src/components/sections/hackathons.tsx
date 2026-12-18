@@ -57,7 +57,7 @@ export function Hackathons() {
                       >
                         <Image
                           src={photo}
-                          alt={`${event.event} — ceremony photo`}
+                          alt={`${event.event} — event photo`}
                           fill
                           sizes="(min-width: 1024px) 190px, 40vw"
                           className="object-cover"

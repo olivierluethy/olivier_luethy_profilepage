@@ -33,7 +33,11 @@ export const hackathons: readonly Hackathon[] = [
     won: true,
     description:
       "Sentinel — a dynamic KYC-drift monitor for AMINA Bank's RegTech challenge, watching a bank's customer book for the slow structural changes that invalidate an onboarding risk profile. I was named MVP of the entire event, out of hundreds of participants.",
-    image: "/images/hackathons/swiss-ai-hack.png",
+    image: "/images/swisshacks-2026/auditorium.webp",
+    photos: [
+      "/images/swisshacks-2026/auditorium.webp",
+      "/images/swisshacks-2026/hacking-room.webp",
+    ],
     teamSize: 4, // [[confirm team size]]
     url: "https://sentinel.viktorsharha.com/",
     projectSlug: "sentinel",
@@ -58,14 +62,14 @@ export const hackathons: readonly Hackathon[] = [
     event: "NASA Space Apps Challenge 2024",
     project: "Kepler's Horizon",
     date: "October 2024",
-    location: "Lucerne / Remote",
+    location: "Zurich / Remote",
     result: "CH Winner — Global Nominee",
     won: true,
     description:
-      "\"Kepler's Horizon\" — an inclusive space-education platform that uses AI to break dense astronomy down into learning bites for people with cognitive or visual impairments. Swiss winner, nominated to represent Switzerland globally.",
-    image: "/images/hackathons/health-hack.png",
-    teamSize: 4,
-    url: "",
+      "CosmicClassroom, our answer to the \"Chronicles of Exoplanet Exploration\" challenge — an interactive platform that helps teachers bring exoplanets into the classroom with NASA data and AI-generated, adaptable lesson plans (Groq & OpenAI, Next.js, Django). Swiss winner, nominated to represent Switzerland globally.",
+    image: "/images/nasa-space-apps-2024/team-keplers-horizon.png",
+    teamSize: 6,
+    url: "https://github.com/geirnaert-alan/cosmic-classroom",
     projectSlug: "keplers-horizon",
   },
   {
@@ -97,9 +101,13 @@ export const hackathons: readonly Hackathon[] = [
     won: false,
     description:
       "Photograph an ID card and auto-fill a registration form, built on a zero-cost open-source vision pipeline — OpenCV pre-processing into Tesseract OCR, with parsing logic mapping the text to the right fields.",
-    image: "/images/hackathons/mobility-jam.png",
+    image: "/images/young-talents-2024/group-photo.jpg",
+    photos: [
+      "/images/young-talents-2024/group-photo.jpg",
+      "/images/young-talents-2024/hacking-hall.jpg",
+    ],
     teamSize: 4, // [[confirm team size]]
-    url: "",
+    url: "https://www.linkedin.com/posts/creatingtime-yth2024-hackathon-ugcPost-7254114492307963904-Uo_E/",
     projectSlug: "id-scanner",
   },
 ] as const;

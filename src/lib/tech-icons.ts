@@ -21,6 +21,7 @@ const TECH_TO_ICON: Record<string, string> = {
   "Next.js": "siNextdotjs",
   "Node.js": "siNodedotjs",
   FastAPI: "siFastapi",
+  Django: "siDjango",
   Swift: "siSwift",
   SwiftUI: "siSwift",
   Flutter: "siFlutter",
