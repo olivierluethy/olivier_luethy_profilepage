@@ -29,8 +29,22 @@ export const TIMELINE_KIND_LABEL: Record<TimelineKind, string> = {
 
 export const timeline: readonly TimelineEntry[] = [
   {
+    id: "coop-rechtsschutz",
+    period: "Sept. 2026 — Present",
+    role: "Full Stack Engineer",
+    organisation: "Coop Rechtsschutz AG",
+    kind: "work",
+    description:
+      "Building legal-tech and AI products end to end — front end, back end and cloud deployment — for a Swiss legal-insurance company.",
+    highlights: [
+      "Built the new web app of CORA, the company's award-winning AI legal assistant, from scratch — live in production within five weeks.",
+      "Built the CORA add-in for Word and Outlook solo; v1.0 shipped within three days.",
+      "Maintain and extend LegalDoq and Textli on Google Cloud Run with Terraform.",
+    ],
+  },
+  {
     id: "current-role",
-    period: "Aug. 2024 — Present",
+    period: "Aug. 2024 — July 2026",
     role: "ICT Application Specialist / Customer Care Analyst",
     organisation: "Delta Logic AG, Sursee",
     kind: "work",

@@ -31,10 +31,10 @@ export const site = {
   name: "Olivier Lüthy",
   /** Shown under the name in the hero. */
   tagline:
-    "Software developer with an AI-first focus — from RAG pipelines and Chrome extensions used by thousands to architecting, deploying, and operating a real-time app in production.",
+    "Full Stack Engineer at Coop Rechtsschutz AG — I build the web and Office apps of CORA, an award-winning AI legal assistant, and ship legal-tech products on Google Cloud.",
   /** Used as the default meta description and in the footer. */
   description:
-    "Software developer with an AI-first mindset and a passion for building things. Overall winner of SwissHacks 2024 with a production RAG pipeline, and developer of AI-integrated Chrome extensions used by thousands. Independently architects, deploys, and operates applications in production — including TuneVote, a real-time app running on a self-managed VPS. Based in Lucerne, Switzerland.",
+    "Full Stack Engineer at Coop Rechtsschutz AG, building AI and legal-tech products end to end: the web app and Word/Outlook add-in of the award-winning AI legal assistant CORA, plus LegalDoq and Textli on Google Cloud. Overall winner of SwissHacks 2024 and developer of Chrome extensions used by thousands. Based in Lucerne, Switzerland.",
   /** No trailing slash. Drives canonical URLs, sitemap and OG images. */
   url: "https://olivierluethy.com",
   locale: "en_US",
@@ -52,7 +52,7 @@ export const site = {
   profileImage: "/images/profile.jpg",
   /** Falls back to the site name if you would rather not show a location. */
   location: "Lucerne, Switzerland",
-  jobTitle: "Software Developer · DevOps & Infrastructure",
+  jobTitle: "Full Stack Engineer · Coop Rechtsschutz AG",
 } as const;
 
 export const socials: readonly SocialLink[] = [
@@ -65,14 +65,15 @@ export const socials: readonly SocialLink[] = [
  * recruiter can verify elsewhere on the page — they are evidence, not slogans.
  */
 export const heroStats: readonly { value: string; label: string }[] = [
-  { value: "8", label: "Apps shipped" },
+  { value: "4", label: "Products at Coop Rechtsschutz" },
   { value: "1st", label: "SwissHacks 2024" },
-  { value: "3,000+", label: "Weekly extension users" },
+  { value: "7k+", label: "Peak extension users" },
 ] as const;
 
 /** Top-level routes in the nav. In-page section links are added in Phase 2. */
 export const navLinks: readonly NavLink[] = [
   { label: "Work", href: "/#work" },
+  { label: "Projects", href: "/projects" },
   { label: "Résumé", href: "/resume" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
